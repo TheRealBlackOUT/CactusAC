@@ -3,7 +3,8 @@
 CactusAC is an anti-cheat plugin for modern Minecraft versions. It aims to ensure fair gameplay by implementing the following fixes and nerfs:
 
 - StrongPearl
-- FastBreak / FarBreak
+- FastBreak
+- FarBreak
 - MultiBreak
 - Reach
 - KillAura
@@ -16,6 +17,7 @@ CactusAC is an anti-cheat plugin for modern Minecraft versions. It aims to ensur
 - Inventory Dupe
 - Legit Scaffolld
 - AutoBlock
+- Multi mine
 
 ## Build
 
