@@ -1,0 +1,45 @@
+name: CactusAC
+version: '${version}'
+main: dev.cactusac.CactusAC
+api-version: '1.21'
+softdepend: [GrimAC, MX, ProtocolLib, ProtocolSupport, Essentials, ViaVersion, ViaBackwards, ViaRewind, Geyser-Spigot, floodgate, FastLogin, PlaceholderAPI, LuckPerms]
+
+commands:
+  cactusac:
+    description: CactusAC - Anticheat (Grim, MX und eigene Checks)
+    usage: /cactusac help
+    aliases: [ac, cac]
+  flags:
+    aliases: [acflags]
+    description: Flag-Übersicht als Kisten-GUI
+    usage: /flags [back]
+  acdebug:
+    description: Debug-Log an/aus
+    usage: /acdebug
+  letsfindyourbypass:
+    description: Alle Pakete eines Spielers aufzeichnen
+    usage: /letsfindyourbypass <spieler> [sekunden] [kommentar]
+
+permissions:
+  cactusac.*:
+    description: Alle CactusAC-Rechte
+    default: false
+    children:
+      cactusac.admin: true
+      cactusac.alerts: true
+      cactusac.spectate: true
+      cactusac.bypass: true
+      cactusac.godmode: true
+  cactusac.admin:
+    default: op
+  cactusac.alerts:
+    default: op
+  cactusac.spectate:
+    default: op
+  cactusac.bypass:
+    default: false
+  cactusac.godmode:
+    default: op
+  cactusac.staff:
+    description: Automatischer Bypass in CactusAC, Grim, MX und Anti-Xray (für eine LuckPerms-Staff-Gruppe; cactusac.admin zählt auch, siehe config bypass.admins)
+    default: false

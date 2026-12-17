@@ -1,0 +1,573 @@
+# ---------------------------------------------------------------- Client-Block
+# Kleingeschrieben, wird per "enthält" geprüft
+blocked-brands:
+  - liquidbounce
+  - meteor
+  # Best effort: beide Mods haben ein EINSTELLBARES Brand-Modul (BleachHack: Feld "BRAND" im
+  # ProtocolScreen; Medved/Grizzly: eigenes Modul "Client Brand", Optionen VANILLA/CUSTOM).
+  # Fängt nur Spieler, die dieses Modul nicht aktiv auf "vanilla" umstellen - kein verlässlicher
+  # Schutz gegen gezieltes Spoofing, siehe README.
+  - bleachhack
+  - medved
+blocked-channels:
+  - liquidbounce
+  - meteor
+  - onl.luka.grizzly   # Medved/Grizzly, Kanal-String im Bytecode gefunden, nicht spoofbar wie die Brand
+
+# ---------------------------------------------------------------- Kick-Screen
+kicked-by: "Kicked by CactusAC"
+kick-message: "Hacking is forbidden on this server"
+client-kick-message: "No hacked clients are allowed"
+
+# Kick-Bildschirm: Pixel-Art aus eingefärbten Vollblock-Zeichen, darunter eine zufällige Überschrift, kicked-by und der Grund.
+# Jedes Zeichen in "art" ist ein Pixel, die Farbe kommt aus "palette" (Hex). Unbekannte Zeichen werden dunkelgrau.
+# Der Hintergrund (".") ist absichtlich ein dunkler Block, weil Leerzeichen schmaler sind und das Bild verziehen würden.
+# Bei kleinem Fenster oder hoher GUI-Skalierung kann der Screen abgeschnitten werden: dann Zeilen kürzen.
+# Aus: enabled: false (dann nur kicked-by und Grund).
+kick-screen:
+  enabled: true
+  # Angezeigt wird entweder die allgemeine Meldung (kick-message, client-kick-message ...) oder, wenn ein Theme mit
+  # "reason" passt, die Zeile "Reason: <Client>", z. B. "Reason: Wurst Client". Der interne Grund (Brand, Kanal, Probe, Check)
+  # steht nur im Staff-Alert und wird nie angezeigt: der Screen nennt den erkannten Client, nie WIE er erkannt wurde.
+  # themes-enabled: false -> immer Standardbild und allgemeine Meldung.
+  themes-enabled: true
+  reason-label: "Reason:"
+  palette:
+    ".": "#1b1b1b"
+    g: "#3fae49"
+    k: "#0b0b0b"
+    w: "#ffffff"
+    p: "#ff6fa5"
+    b: "#8b5a2b"
+  art:
+    - ".....p....."
+    - "....ggg...."
+    - "...ggggg..."
+    - "...kkgkk..."
+    - ".g.ggggg.g."
+    - ".g.gwwwg.g."
+    - ".ggggggggg."
+    - "...ggggg..."
+    - "...ggggg..."
+    - "...ggggg..."
+    - "..bbbbbbb.."
+    - "...bbbbb..."
+  headlines:
+    - "Ouch! You touched the cactus."
+    - "Nice try, buddy."
+    - "Sir, this is a Minecraft server."
+    - "The cactus has spoken."
+    - "Skill issue. Cheats don't fix that."
+    - "Congratulations, you played yourself."
+  # Themes: eigenes Bild/eigene Sprüche je Erkennung. Gilt, wenn einer der "match"-Begriffe (Kleinschreibung) im
+  # Kick-Grund steht, z. B. "wurst" in "Mod erkannt: wurst" oder "meteor" in "Brand: meteor-client". Es zählt das
+  # erste passende Theme von oben. Fehlen art/palette/headlines, gelten die Standardwerte oben.
+  # Der Grund kommt aus der Erkennung: bei der Schild-Probe sind es die Namen aus probe.keys / probe.keybinds.
+  themes:
+    wurst:
+      match: [wurst]
+      reason: "Wurst Client"
+      palette:
+        r: "#c0502f"   # Wurst
+        d: "#7a2a14"   # Grillstreifen
+        s: "#d0d0d0"   # Gabel
+        h: "#a0522d"   # Griff
+      art:
+        - ".....p....rrr.."
+        - "....ggg...rdr.."
+        - "...ggggg..rrr.."
+        - "...kkgkk..sss.."
+        - ".g.ggggg...s..."
+        - ".g.gwpwg...s..."
+        - ".ggggggggggh..."
+        - "...ggggg...h..."
+        - "...ggggg...h..."
+        - "...ggggg......."
+        - "..bbbbbbb......"
+        - "...bbbbb......."
+      headlines:
+        - "Yummy! I ate your Wurst."
+        - "Nom nom nom. Your Wurst was delicious."
+        - "One Wurst client, medium rare."
+        - "Wurst case scenario: you got caught."
+    meteor:
+      match: [meteor]
+      reason: "Meteor Client"
+      palette:
+        o: "#ff8a1f"   # Flamme
+        y: "#ffd23f"   # Flammenkern
+        m: "#6b4f3a"   # Gestein
+      art:
+        - ".....p.......o."
+        - "....ggg.....oy."
+        - "...ggggg...oyo."
+        - "...kkgkk..mmo.."
+        - ".g.ggggg.mmmm.."
+        - ".g.gwwwg..mm..."
+        - ".ggggggggg....."
+        - "...ggggg......."
+        - "...ggggg......."
+        - "...ggggg......."
+        - "..bbbbbbb......"
+        - "...bbbbb......."
+      headlines:
+        - "Meteor? Looks like it missed the cactus."
+        - "Extinction event: your client."
+    liquidbounce:
+      match: [liquidbounce]
+      reason: "LiquidBounce"
+      palette:
+        u: "#3aa0ff"   # Wasser
+      art:
+        - ".....p....u...."
+        - "....ggg..uuu..."
+        - "...ggggg.uuuu.."
+        - "...kkgkk..uuu.."
+        - ".g.ggggg.g....."
+        - ".g.gwwwg.g....."
+        - ".ggggggggg....."
+        - "...ggggg......."
+        - "...ggggg......."
+        - "...ggggg......."
+        - "..bbbbbbb.uuuu."
+        - "...bbbbb.uuuuuu"
+      headlines:
+        - "Too much liquid. The cactus is dehydrated."
+        - "Bounce back? Not from this kick."
+    freecam:
+      match: [freecam]
+      reason: "Freecam"
+      headlines:
+        - "Free cam? The cactus saw everything."
+    # Nur Anzeigename, Bild und Sprüche kommen vom Standard:
+    bleachhack:
+      match: [bleachhack]
+      reason: "BleachHack Client"
+    medved:
+      match: [medved, grizzly]
+      reason: "Medved Client"
+    cheatutils:
+      match: [cheatutils]
+      reason: "Cheat Utils"
+    seedcrackerx:
+      match: [seedcrackerx]
+      reason: "SeedCrackerX"
+    bettermaceswap:
+      match: [bettermaceswap]
+      reason: "BetterMaceSwap"
+
+# ---------------------------------------------------------------- Bypass
+# Bypass-Spieler (bypass.txt) UND alle mit der Permission cactusac.staff (z. B. LuckPerms-Gruppe)
+# bekommen diese Permissions, solange sie den Bypass haben (Abgleich alle 5 Sekunden)
+# (Namen bitte gegen die installierten Plugin-Versionen prüfen)
+bypass:
+  # true: Spieler mit cactusac.admin zählen automatisch als cactusac.staff (nie gescannt, nie geflaggt).
+  # Achtung: cactusac.admin hat Standard "op", Ops sind dann auch ausgenommen.
+  admins: true
+  permissions:
+    - grim.exempt
+    - mx.bypass
+    - paper.antixray.bypass
+
+# ---------------------------------------------------------------- Verstöße (Speed, KillAura)
+# Jeder Verstoß erhöht die VL des Spielers (Alert an Staff). Ab kick-vl: Kick.
+kick-vl: 10.0
+vl-decay: 0.5          # Abbau pro Sekunde
+
+speed:
+  enabled: true
+  window-ticks: 20     # Messfenster (Änderung braucht Neustart)
+  # erlaubtes Tempo = MOVEMENT_SPEED * multiplier. Sprint-Sprung dauerhaft = ca. 2.74.
+  # 2.9 = ca. 6 % Toleranz. Niedriger = strenger, aber mehr Fehlalarme.
+  multiplier: 2.9
+  ice-multiplier: 6.0  # Limit auf Eis (statt Komplettausnahme)
+  weight: 3.0          # VL pro Verstoß (bei kick-vl 10 = Kick nach 4 Verstößen)
+  setback: true        # Spieler bei Verstoß auf die letzte saubere Position zurücksetzen
+
+combat:
+  enabled: true
+  reach-stats:
+    enabled: true
+    window: 30              # Anzahl der letzten Treffer
+    band-low: 0.05          # Band beginnt bei Vanilla-Reichweite + diesem Wert
+    ratio: 0.30             # Anteil der Treffer im Band, ab dem gemeldet wird
+    tighten-seconds: 120    # so lange gilt danach das engere Limit
+    tight-margin: 0.1       # engeres Limit = Vanilla-Reichweite + dieser Wert
+  reach-margin: 0.4    # Toleranz über der Interaktionsreichweite (Latenz)
+  max-angle: 70.0      # Grad zwischen Blickrichtung und Ziel
+  max-cps: 17          # Treffer pro Sekunde
+  check-wall: true
+  cancel-hits: true    # ungültige Treffer verwerfen (Reach, Wand, Item, Multi)
+
+# ---------------------------------------------------------------- Xray-Muster (nur Alert, kein Kick)
+# Erze, die an Luft, Glas oder Wasser grenzen, zählen nicht.
+xray:
+  enabled: true
+  window-seconds: 300
+  alert-score: 6.0     # versteckt = 0.5 Punkte, direkter Tunnel von Erz zu Erz = 2.0 Punkte
+  max-gap: 24          # max. Abstand (Summe der Achsen) zwischen zwei versteckten Erzen
+  slack: 3             # erlaubte Extra-Blöcke gegenüber dem direkten Weg
+
+# ---------------------------------------------------------------- Grim-Engine (eingebaut)
+# Die Prediction-Engine und die Checks von GrimAC (GPL-3.0) sind in CactusAC eingebaut und umbenannt (dev.cactusac.engine).
+# Konfiguration, Meldungen und Strafen von Grim liegen unter plugins/CactusAC/grim/ (config.yml, messages.yml, punishments.yml).
+# Ist GrimAC zusaetzlich als eigenes Plugin installiert, bleibt die eingebaute Engine aus.
+engine:
+  enabled: true
+  # Eigene Movement-Checks, die an die Grim-Engine abgegeben werden (der eigene Check läuft dann nicht mehr,
+  # solange die Engine läuft; fällt sie aus, springt der eigene Check automatisch wieder ein).
+  # Schlüssel wie unter movement.* sowie "speed". Schrittweise erweitern, jeweils erst testen.
+  # Mögliche Einträge: speed, strafe, longjump, highjump, airjump, noweb, noclip, nofall, timer, blink,
+  # velocity, step, jesus, spider
+  replaces:
+    - speed
+    - strafe
+    - longjump
+    - highjump
+    - airjump
+    - jesus
+    - nofall
+    - blink
+    - velocity
+    - noweb
+    - noclip
+    - step
+    - spider
+    - timer
+
+# ---------------------------------------------------------------- Einfache Movement-Checks
+# Aus LinoAC (MIT): Step, Jesus und Wasser-Speed, Spider, Paket-Crits.
+# Aus GuardianSRC (GPL-3.0, paketbasiert): NoFall, Blink, Timer, HighJump, AirJump, LongJump, Strafe, NoWeb, NoClip, Velocity.
+# Siehe NOTICE.md. Bukkit-Variante ohne Prediction-Engine: die Grenzen
+# sind grosszuegig, damit legitime Spieler nicht auffallen. Nicht angefasst werden Flight, Mace-Schaden,
+# Cooldown-Reset und NoHunger.
+movement:
+  alert-only: true          # true: nur Alert an Staff (keine VL, kein Kick). false: zaehlt auf kick-vl wie die anderen Checks
+  setback: true             # bei einem Treffer zur letzten sauberen Position zuruecksetzen
+  skip-bedrock: true        # Bedrock-Spieler (Geyser/Floodgate) nicht pruefen
+  step:
+    enabled: true
+    tolerance: 0.1          # Aufstieg ueber Stufenhoehe + tolerance in einem Tick bei onGround
+    weight: 4.0
+  jesus:
+    enabled: true           # auf Wasser/Lava laufen, konstante Hoehe, zu schnell im Wasser
+    water-speed-limit: 0.42 # Bloecke/Tick im Mittel ueber 5 Ticks (Speed, Delphin, Tiefenlaeufer werden eingerechnet)
+    weight: 3.0
+  spider:
+    enabled: true           # Aufwaertsbewegung an der Wand laenger als ein Sprung
+    extra-ticks: 3
+    weight: 3.0
+  crit:
+    enabled: true           # Crit direkt auf dem Boden (Paket-Crits), erst ab dem zweiten Treffer
+    weight: 3.0
+  aura:
+    enabled: true           # ChestAura/BedAura: Behaelter und Betten durch Waende, ausser Reichweite oder zu schnell hintereinander
+    cancel: true            # Treffer verhindern: Behaelter bleibt zu, Bett wird nicht abgebaut (unabhaengig von alert-only)
+    reach-tolerance: 0.6    # Spielraum ueber BLOCK_INTERACTION_RANGE (Lag)
+    chest-max-per-second: 8 # so viele verschiedene Behaelter pro Sekunde loesen aus (Nebenschutz, selten relevant)
+    bed-max-per-second: 12  # so viele verschiedene Betten pro Sekunde loesen aus
+    weight: 4.0
+  pearl:
+    enabled: true           # Strongpearl: Startgeschwindigkeit geworfener Perlen auf 1,5 + Eigenbewegung begrenzen
+    margin: 0.2             # Spielraum in Bloecken pro Tick (Ping, Messungenauigkeit)
+    weight: 4.0
+  # --- Paketbasierte Checks (nach GuardianSRC, brauchen ProtocolLib) ---
+  packet-delay-ms: 80       # Pakete werden so viele ms spaeter auf dem Hauptthread geprueft (Welt ist dann aktuell)
+  nofall:
+    enabled: true           # onGround gemeldet nach mehr als 2 Bloecken Fall ohne Boden
+    weight: 3.0
+  blink:
+    enabled: true           # Pause von mehr als 350 ms, danach unmoeglich weit bewegt
+    weight: 4.0
+  timer:
+    enabled: true           # anhaltend mehr als 24 Bewegungspakete pro Sekunde
+    weight: 3.0
+  highjump:
+    enabled: true           # Aufstieg in der Luft ueber der Sprunghoehe
+    weight: 3.0
+  airjump:
+    enabled: true           # Sprung mitten in der Luft
+    weight: 3.0
+  longjump:
+    enabled: true           # zu schnell in der Luft
+    weight: 3.0
+  strafe:
+    enabled: true           # Richtungswechsel in der Luft
+    weight: 3.0
+  noweb:
+    enabled: true           # Bewegung im Spinnennetz
+    weight: 3.0
+  noclip:
+    enabled: true           # Bewegung durch feste Bloecke
+    weight: 4.0
+  velocity:
+    enabled: true           # keine Reaktion auf Rueckstoss (Anti-Knockback)
+    weight: 3.0
+
+# ---------------------------------------------------------------- Raum-Culling (/ac roomcull)
+# Gegen Freecam und Xray-Texturepacks: Spieler ohne Bypass (kein cactusac.staff/admin, nicht in bypass.txt)
+# bekommen unter der Oberflaeche nur den Raum geschickt, den sie von ihrer echten Position aus sehen koennten
+# (zusammenhaengende Hoehle, einsehbare Oeffnungen von draussen, angrenzende Waende). Der Rest kommt als Stein.
+# Die Welt auf dem Server bleibt unveraendert, Redstone und Farmen laufen normal.
+# Braucht ProtocolLib und Minecraft 1.21.5 bis 1.21.x. Nur Overworld-Welten. Ein-/ausschalten: /ac roomcull on|off
+roomculling:
+  enabled: true
+  worlds: []                # leer = alle Overworld-Welten, sonst nur diese Weltnamen
+  radius: 48                # Blocks um die Augen, in denen Raeume gesucht werden (16 bis 96)
+  window-depth: 12          # wie tief man von draussen durch Oeffnungen (Fenster, Hoehleneingaenge) hineinsieht
+  margin: 5                 # Wuerfel um den Spieler, der immer echt gesendet wird (Schutz vor Rucklern)
+  recompute-distance: 6     # nach so vielen Blocks Bewegung wird neu berechnet
+  reveal-per-tick: 800      # Block-Updates pro Tick an einen Spieler, wenn neue Raeume sichtbar werden
+  max-nodes: 400000         # Obergrenze je Berechnung (Schutz bei riesigen Hoehlen)
+  max-failures: 5           # nach so vielen Fehlern schaltet sich das Modul selbst aus
+
+# ---------------------------------------------------------------- Godmode (/ac godmode)
+godmode:
+  # F3+N im Client schaltet für Spieler mit cactusac.godmode den Godmode (Geist: Noclip an/aus) statt /gamemode.
+  # Braucht kein Op. Dafür meldet das Plugin dem Client per ProtocolLib Op-Level 2 (nur clientseitig, experimentell).
+  f3-spectator: true
+  return-on-exit: true   # beim Beenden zurück an die alte Position
+  vein-size: 6           # Größe per Rechtsklick mit dem Vein-Item
+  vein-size-sneak: 12    # Größe beim Sneaken
+  max-vein-size: 16
+  block-pvp: true        # Godmode-Spieler können keine Spieler verletzen
+
+# ---------------------------------------------------------------- Paket-Limiter
+# Begrenzt Bewegungspakete (Position/Rotation/Boden) pro Spieler. Ein normaler Client sendet 20 pro Sekunde;
+# mehr als das Limit kommt von Timer-Cheats, Blink-Bursts oder Paket-Floods. Überschüssige Pakete werden
+# verworfen, bevor Paper und Grim sie sehen. Ein/Aus im Spiel: /ac limiter on|off (bleibt nach Neustart erhalten,
+# Standard an). Braucht die laufende Grim-Engine (PacketEvents). Bypass und Bedrock-Spieler sind ausgenommen.
+# Achtung: Nach einem Lag-Spike treffen gestaute Pakete gebündelt ein; zu knappe Limits werfen dann auch
+# legitime Pakete weg (Rubberband). Unter 27 lieber nicht gehen.
+packet-limiter:
+  max-per-second: 27
+  kick-after-seconds: 5          # so viele Sekunden mit Überschreitung im Fenster -> Kick; 0 = nur verwerfen
+  violation-window-seconds: 10
+  kick-message: "Unusual network activity"   # absichtlich allgemein, verrät nicht, dass ein Paket-Limiter greift
+
+# ---------------------------------------------------------------- Mod-Erkennung (Freecam u. a.)
+# Beim Join wird kurz ein Schild-Editor geöffnet, dessen Zeilen Translation-Keys enthalten.
+# Löst der Client einen Key auf, ist die Mod installiert -> Kick.
+# Läuft die eingebaute Grim-Engine (PacketEvents), nutzt das Plugin SignProbe: Schild nur als Paket, drei
+# Keys pro Schild, beliebig viele Einträge. Sonst bleibt ModProbe (echter Block, maximal 8 Einträge).
+# Vor den echten Keys läuft ein Kontroll-Schild mit unbekannten Keys. Besteht der Client es nicht, werden
+# seine Antworten verworfen und es gibt KEINEN Kick (schützt vor Fehlalarmen).
+# Format: Name: Translation-Key
+probe:
+  enabled: true
+  delay-ticks: 40
+  timeout-seconds: 30      # SignProbe: Obergrenze für die ganze Probe
+  sign-timeout-ms: 800     # SignProbe: Wartezeit pro Schild, danach geht es mit dem nächsten weiter
+  kick-message: "No hacked clients are allowed"
+  keys:
+    cheatutils: "key.zergatul.cheatutils.reserved0"
+    seedcrackerx: "finder.buriedTreasures"   # aus assets/seedcrackerx/lang/en_us.json geprüft
+    freecam: "fml.menu.mods.info.description.freecam"   # aus assets/freecam/lang/en_us.json geprüft
+    # BetterMaceSwap ist kein reines QoL-Tool: enthält TriggerBot und Aim-Assist/Aim-Lock
+    # (siehe eigene Keybind-Keys), gehört klar in die Kick-Liste.
+    bettermaceswap: "key.bettermaceswap.trigger_bot_toggle"   # aus assets/bettermaceswap/lang/en_us.json geprüft
+    # Zusätzlicher, von Brand/Kanal UNABHÄNGIGER Weg gegen Meteor: Das ServerSpoof-Modul (siehe
+    # README) fängt nur Pakete (BrandPayload, Plugin-Kanäle) ab, nicht Komponenten-Übersetzung.
+    # Key verifiziert direkt in assets/meteor-client/lang/en_us.json (nur 3 Keys total):
+    meteor: "key.meteor-client.open-gui"
+    # Weitere Mods: Key aus deren lang-Datei eintragen (assets/<modid>/lang/en_us.json)
+
+  # Keybind-Probe (nur SignProbe): Der Client löst den Keybind-Namen zur Taste auf, wenn die Mod ihn
+  # registriert hat; sonst kommt der rohe Name zurück. Name: Keybind-ID (aus der Mod, z. B. aus deren
+  # Lang-Datei oder dem Quellcode). Nur Einträge eintragen, die du selbst geprüft hast. Aus dem Mod Blocker
+  # stammt "key.wurst.zoom" für Wurst, hier NICHT geprüft und deshalb nicht eingetragen.
+  keybinds: {}
+
+# ExploitPreventer (MIT, github.com/NikOverflow/ExploitPreventer) blockiert die Probe oben GEZIELT
+# (eigene README: "prevent the client from resolving translation keys ... on sign and anvil edit
+# screen"). Es gibt aktuell keinen bekannten, geprüften Weg, das zuverlässig zu umgehen, deshalb
+# steht "exploitpreventer" noch in keiner Liste. Die gewünschte Meldung liegt schon bereit, falls
+# sich das ändert (neue ExploitPreventer-Version mit Lücke, oder ein anderer Erkennungsweg):
+exploitpreventer-kick-message: "The Anti-Cheat can't verify you are no bot or using cheats. Please try and deactivate ExploitPreventer"
+
+# ---------------------------------------------------------------- Eingebettete Plugins
+# Jars aus src/main/resources/bundled/ (beim Build eingebettet) beim Start nach plugins/ kopieren.
+# Vorhandene Plugins werden nie überschrieben. Danach einmal neu starten.
+bundled:
+  install: true
+
+# ---------------------------------------------------------------- Silent Aim (nur Alert, kein Kick)
+# Portiert aus der Client-Mod "Rain Anticheat" (KillauraCheck, nur die "silent(snap)"-Komponente):
+# erkennt einen Yaw-Burst, der ohne vorheriges Zielen exakt in die Hitbox eines nahen Spielers einrastet.
+# Löst NIE einen Kick aus (eigener Alert-Pfad, nicht über flag()/kick-vl).
+silentaim:
+  enabled: true
+  combat-window-ticks: 70   # nur kurz nach einem eigenen Treffer prüfen (Original: 3,5 s)
+  burst-step-min: 7.0       # Grad pro Tick, ab dem ein Burst beginnt
+  burst-quiet: 2.5          # Grad pro Tick, darunter gilt der Burst als beendet
+  burst-max-ticks: 7
+  burst-sum-min: 20.0       # Mindestgröße des gesamten Snaps
+  pre-error-min: 20.0       # Blick muss vor dem Snap mindestens so weit vom Ziel entfernt gewesen sein
+  snap-min-hits: 3          # Alert erst ab so vielen Treffern (Original: 3, "field-confirmed genau")
+  target-range: 6.0         # Blöcke, Zielsuche
+  hitbox-half-width: 0.4
+
+# ---------------------------------------------------------------- AutoBlock (nur Alert)
+# Portiert aus Rain Anticheat (AutoBlockCheck): blockt dauerhaft und exakt auf ein Ziel ausgerichtet.
+autoblock:
+  # Standardmäßig AUS: Der Check stammt aus dem 1.8-Schwertblocken. In 1.21 meldet isBlocking() Schild-
+  # Nutzung, und wer im Duell das Schild hält und den Gegner anschaut, wäre sonst ein Dauer-Alarm.
+  enabled: false
+  fail-ticks: 100   # 5 Sekunden, falls du ihn doch einschaltest (vorher 10)
+
+# ---------------------------------------------------------------- Handgeschriebene Heuristik-Checks
+# Jeder Check hat enabled und weight (VL pro Treffer, kick-vl zählt alle Checks zusammen). weight 0 = nur Alert.
+# Mit engine.replaces lässt sich ein Check zugunsten der Grim-Engine abschalten (Schlüssel wie hier angegeben).
+vclip:
+  enabled: true            # senkrechtes Durchqueren von Blöcken, nur Alert
+fast-climb:
+  enabled: true
+  limit: 0.118             # Blöcke pro Tick an Leiter/Ranke
+  scaffold-limit: 0.205
+  weight: 3.0
+ghost-hand:
+  enabled: true            # Bett abbauen, obwohl alle sichtbaren Seiten verdeckt sind
+  weight: 3.0
+entity-speed:
+  enabled: true
+  weight: 3.0
+no-saddle:
+  enabled: true            # Reittier wird gesteuert, obwohl Sattel oder Rute fehlen und es der Eingabe folgt
+  min-move: 2.0            # Blöcke pro Sekunde in Eingaberichtung
+  weight: 4.0
+# Zusätzliche Fly-Schichten, Standard AUS (Hauptschutz ist die Grim-Engine mit FlyEngine, siehe Grim-Config).
+entity-fly:
+  enabled: false
+  buffer: 7.0
+  weight: 0.0
+
+# ---------------------------------------------------------------- FastUse (nur Alert)
+# Essen, Trinken und Bogen schneller als der Server erlaubt. Der Server zählt die Dauer selbst in Server-Ticks, ein
+# Treffer ist daher selten und deutet auf Tick-Manipulation oder einen Paket-Bug hin (Sicherheitsnetz zu Timer und
+# Paket-Limiter). Gemessen wird in Server-Ticks ab dem ersten Rechtsklick der Serie, das macht Fehlalarme praktisch
+# unmöglich. vl-weight 0 = nur Alert; über 0 zählt es zusätzlich zur VL (und kann über kick-vl kicken).
+fastuse:
+  enabled: true
+  tolerance-ticks: 4
+  bow-force-tolerance: 0.15
+  vl-weight: 0.0
+  # NUR diese Gegenstände werden geprüft, Wert = Vanilla-Dauer in Ticks (1,6 s = 32, Honig 2,0 s = 40). Eigene oder per
+  # Datenpaket veränderte Items nicht eintragen. Nicht gegen den Server geprüft, Standardwerte aus dem Vanilla-Spiel.
+  durations:
+    GOLDEN_APPLE: 32
+    ENCHANTED_GOLDEN_APPLE: 32
+    APPLE: 32
+    BREAD: 32
+    COOKED_BEEF: 32
+    COOKED_PORKCHOP: 32
+    COOKED_CHICKEN: 32
+    COOKED_MUTTON: 32
+    COOKED_SALMON: 32
+    COOKED_COD: 32
+    BAKED_POTATO: 32
+    CARROT: 32
+    GOLDEN_CARROT: 32
+    MELON_SLICE: 32
+    CHORUS_FRUIT: 32
+    POTION: 32
+    MILK_BUCKET: 32
+    HONEY_BOTTLE: 40
+
+# ---------------------------------------------------------------- Legit Scaffold (nur Alert)
+# Portiert aus Rain Anticheat (LegitScaffoldCheck): gleichförmiges Sneak-Place-Timing beim Bridgen.
+legitscaffold:
+  enabled: true
+  min-pitch: 60.0
+  max-crouch-ticks: 2
+  cooldown-ticks: 60
+
+# ---------------------------------------------------------------- Scaffold, nicht legit (Alert + Auto-Kick)
+# Unterschied zu legitscaffold: hier geht es um Platzierungen OHNE Sneak in den letzten Sekunden
+# UND ohne gültiges Ziel im Blickstrahl (ein Vanilla-Client könnte so nicht platzieren).
+# Eigene VL mit eigenem Auto-Kick bei 100, unabhängig von kick-vl oben.
+scaffold:
+  enabled: true
+  sneak-grace-seconds: 3   # kein Flag, wenn in den letzten X Sekunden gesneakt wurde
+  reach: 5.0                # Reichweite der Zielsuche
+  weight: 25.0               # VL pro Verstoß
+  vl-decay: 2.0               # Abbau pro Sekunde
+  kick-vl: 100.0
+  kick-message: "Hacking is forbidden on this server"
+
+# ---------------------------------------------------------------- Chat-Spam (portiert aus AvAAntiCheat)
+chatspam:
+  enabled: true
+  min-delay-ms: 1500
+  repeat-window-ms: 5000
+  violation-limit: 6   # Alert an Staff ab so vielen Verstößen in Folge
+
+# ---------------------------------------------------------------- Inventar-Dupe-Verdacht (portiert aus AvAAntiCheat)
+dupecheck:
+  enabled: true
+  repeat-window-ms: 20000
+
+# ---------------------------------------------------------------- MX Aim Constant (nur Alert)
+# Portiert aus MX (checks/aim/heuristic/AimConstantCheck.java, Unlicense/gemeinfrei).
+mxaim:
+  enabled: true
+  use-protocollib: true   # paketgenaue Rotation statt PlayerMoveEvent, falls ProtocolLib installiert ist
+  type1-need-vl: 10.0
+  type2-need-vl: 6.0
+
+# ---------------------------------------------------------------- TriggerBot (kein Kick, kein VL)
+# Treffer gilt als verdächtig, wenn das Ziel ERST in genau diesem Tick ins Fadenkreuz kam (vorher
+# nicht) und der Angriff im selben Tick ankommt. Ab der Schwelle machen weitere Treffer mit diesem
+# Muster keinen Schaden mehr, kein Kick. Erkennt nur TriggerBots OHNE eingebaute Verzögerung.
+triggerbot:
+  enabled: true
+  reach: 4.0
+  window-seconds: 180
+  threshold: 5
+
+# ---------------------------------------------------------------- Bedrock-Spieler (Geyser/Floodgate)
+# Erkennung über die Floodgate-UUID (obere 64 Bit = 0). Ohne Floodgate wird niemand als Bedrock erkannt.
+# GELOCKERTE Regeln gelten NUR für Bedrock-Spieler mit Touch-/Controller-Eingabe (Gerätedaten aus der
+# Floodgate-API). Bedrock am PC mit Tastatur und Maus (das Profil der DLL-Cheat-Clients) bekommt die
+# STRENGEN Java-Regeln. Achtung: Geräte- und Eingabeart meldet der Client selbst, ein Cheat-Client könnte
+# "Touch" vortäuschen, um die lockeren Regeln zu bekommen.
+# relaxed-checks: false behandelt jeden Bedrock-Spieler exakt wie einen Java-Spieler.
+# Alle Zahlen unten sind SCHÄTZUNGEN, nicht gegen echte Bedrock-Spieler kalibriert.
+bedrock:
+  relaxed-checks: true
+  unknown-device-relaxed: false   # Gerät/Eingabe nicht lesbar: false = streng behandeln
+  reach-margin: 0.8        # Java: 0.4 (Geyser-Übersetzung und Touch-Zielen sind ungenauer)
+  pov-half-yaw: 80.0       # erlaubter horizontaler Winkel zum Ziel (Grad, je Seite)
+  pov-half-pitch: 60.0     # erlaubter vertikaler Winkel zum Ziel (Grad, je Seite)
+  max-cps: 20              # Java: 17 (Touch-Tippen kann schneller sein)
+  speed-multiplier: 3.4    # Java: 2.9 (andere Bewegungsphysik, Wert ungeprüft)
+
+# ---------------------------------------------------------------- Reach-Statistik (gegen "sneaky" Reichweite)
+# Gehört zu combat: Einzelne Treffer knapp über 3,0 Blöcke sind wegen Ping normal. Trifft ein Spieler aber in
+# einem Fenster von N Treffern auffällig oft im Band zwischen (Vanilla-Reichweite + band-low) und dem normalen
+# Limit, gibt es einen Alert und für tighten-seconds ein engeres Limit (Treffer darüber werden storniert).
+# Kein Kick. ALLE Zahlen sind Schätzungen, erst Alerts beobachten.
+
+# ---------------------------------------------------------------- Break-Checks (Idee von GrimAC, GPL-3.0)
+# FastBreak: Abbauzeit und Pause zwischen Blöcken als Guthaben in ms, flaggt erst über 1000 ms (wie bei Grim).
+# FarBreak: Abbau weiter weg als Block-Interaktionsreichweite + margin (Vanilla lässt ~1 Block Puffer zu).
+# MultiBreak: mehrere verschiedene Blöcke im selben Tick (Nuker). ACHTUNG: Mehr-Abbau-Plugins (VeinMiner,
+# TreeCapitator, mcMMO Super Breaker, Hammer-Enchants) lösen das legitim aus, dann multi.enabled: false setzen.
+breaking:
+  far:
+    enabled: true
+    margin: 0.5
+  fast:
+    enabled: true
+    bedrock-enforce: false   # false: bei Bedrock-Spielern nur Hinweis (Geyser-Abbauzeiten ungeprüft)
+  multi:
+    enabled: true
+    threshold: 3
+
+combat-score:
+  window-seconds: 5
+  ghost-seconds: 5
+  threshold: 6.0
+
+# /letsfindyourbypass: automatisches Ende in Minuten, 0 = läuft bis zum Stopp-Befehl
+record:
+  max-minutes: 30
