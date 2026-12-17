@@ -1,0 +1,9 @@
+build/
+.gradle/
+javac.*
+*.class
+.idea/
+*.iml
+.vscode/
+debug.log
+bypass-records/
