@@ -1,27 +1,22 @@
 # CactusAC
 
-CactusAC is an anti-cheat plugin for modern Minecraft versions. It aims to ensure fair gameplay by implementing the following fixes and nerfs:
+Anti-cheat plugin for Paper 1.21.11, built on GrimAC.
+**Status: alpha – expect bugs and false positives.**
 
-- StrongPearl
-- FastBreak
-- FarBreak
-- MultiBreak
-- Reach
-- KillAura
-- Packet Limiter
-- Room Culling (Anti Freecam)
-- Movement Checks
-- Silent Aim
-- MX Aim Constant
-- TriggerBot
-- Inventory Dupe
-- Legit Scaffolld
-- AutoBlock
-- Multi mine
+## Features
+- Combat: Reach, KillAura, Silent Aim, TriggerBot, MX Aim Constant, Criticals, AutoBlock (off by default)
+- Movement: movement checks, Fly
+- World: FastBreak, FarBreak, MultiBreak, Legit Scaffold, Room Culling (anti-freecam)
+- Other: Packet Limiter, Inventory Dupe, StrongPearl
+- Staff tools: `/flags`, `/acdebug`, `/letsfindyourbypass`
+
+## Requirements
+- Paper 1.21.11
+- ProtocolLib (needed for Room Culling and some movement checks)
 
 ## Build
 
-**Requirements:** JDK 21
+** Build Requirements:** JDK 21
 
 ```bash
 # Linux / macOS
