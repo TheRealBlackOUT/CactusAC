@@ -2,6 +2,7 @@
 
 Anti-cheat plugin for Paper 1.21.11, built on GrimAC.
 **Status: alpha – expect bugs and false positives.**
+Having problems? Check [BUGS.md](BUGS.md) for known issues and untested features before opening an issue.
 
 ## Features
 - Combat: Reach, KillAura, Silent Aim, TriggerBot, MX Aim Constant, Criticals, AutoBlock (off by default)
