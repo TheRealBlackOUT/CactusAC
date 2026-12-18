@@ -108,17 +108,6 @@ Die Pakete sind im Quellbaum bewusst nicht umbenannt, damit sich Aenderungen von
 **Als Maven-Abhaengigkeit** (werden mitgebaut): GrimAPI, grim-internal und grim-bukkit-internal Version 1.6.0.13
 (GrimAnticheat/GrimAPI, MIT-Lizenz, Text: `docs/LICENSE-GrimAPI-MIT.txt`), PacketEvents, Cloud, Adventure, Configuralize,
 HikariCP, fastutil, SnakeYAML. Deren Lizenzen habe ich nicht einzeln geprueft; sie liegen in den jeweiligen Jars.
-
-
-## Paragon Anticheat (SignProbe)
-
-Der Paketablauf der Schild-Probe (Schild per Paket, Marker-Zeile, Antwort über `UPDATE_SIGN`) stammt ursprünglich aus
-Paragon Anticheat, laut CactusAC-Autor unter **Apache-2.0**. `SignProbe` ist neu geschrieben und verändert (Kontroll-Schild,
-Keybind-Probe, zufällige Marker, andere Paket-Schicht). Apache-2.0 verlangt bei übernommenen Teilen: Lizenztext
-beilegen, vorhandene Urheber- und NOTICE-Hinweise des Originals behalten, Änderungen kenntlich machen. Der Kopfkommentar
-von `SignProbe.java` nennt Herkunft und Änderungen. **Noch zu tun:** Apache-2.0-Lizenztext als
-`docs/LICENSE-ParagonAC-Apache-2.0.txt` ablegen und einen eventuellen Urheberhinweis aus dem Original in die Datei übernehmen.
-
 ## LightningGrim (WallHit, EntityPierce, Inventory-Checks)
 
 WallHit, EntityPierce und die Inventory-Checks A–E und G stammen aus dem Fork **LightningGrim** (GPL-3.0, Grim-Fork). CactusAC steht ebenfalls unter GPL-3.0,
