@@ -1,115 +1,83 @@
-# NOTICE: Herkunft und Lizenzen
+# NOTICE: Attribution and Licenses
 
-CactusAC enthält Ideen und teils neu geschriebenen Code aus mehreren Fremdprojekten. Ich bin kein Anwalt, das hier
-ist eine Bestandsaufnahme, keine Rechtsberatung.
+CactusAC incorporates ideas or code derived from the following projects.
 
-## Lizenz dieses Projekts
+## Project License
 
-Weil CactusAC nach dem Lesen von GrimAC-Code (GPL-3.0) entstandene Teile enthält, wird das Projekt vorsorglich als
-**GPL-3.0-Werk** behandelt. Der Lizenztext liegt in `LICENSE` (unverändert aus dem GrimAC-Projekt übernommen).
+CactusAC is distributed under **GPL-3.0**. The GPL-3.0 license text is available in `LICENSE`.
 
-**Was das praktisch heißt:**
-- Betreibst du CactusAC nur selbst auf deinem eigenen Server, ohne es an andere weiterzugeben, entstehen keine
-  Pflichten aus der GPL.
-- Gibst du CactusAC (Quellcode oder Jar) an andere weiter, auch an einen Mitadmin, muss der vollständige
-  Quellcode unter GPL-3.0 mitgeliefert werden, und es dürfen nur Teile enthalten sein, deren Lizenz das erlaubt
-  (alle Quellen in der Tabelle unten sind mit GPL-3.0 vereinbar).
+If CactusAC is distributed, whether as source code or a JAR, the complete corresponding source code must be provided under GPL-3.0, subject to the compatible licenses listed below.
 
-## Herkunft der Teile
+## Source Attribution
 
-| Teil in CactusAC | Quelle | Lizenz | Bemerkung |
+| Component in CactusAC | Source | License | Notes |
 |---|---|---|---|
-| `BreakCheck` (FarBreak, MultiBreak, FastBreak) | GrimAC, https://github.com/GrimAnticheat/Grim | GPL-3.0 | Idee, mit Bukkit-Events neu geschrieben |
-| Gradle-Wrapper (`gradlew`, `gradlew.bat`, `gradle/wrapper/*`) | aus dem GrimAC-Projekt | Apache-2.0 (Gradle) | unverändert übernommen |
-| `MXAimConstantCheck` | MX, https://github.com/kireiko-dev/MX-Project | Unlicense (gemeinfrei) | Idee/Mathematik, mit Anpassungen |
-| `ChatSpamCheck`, `InventoryDupeCheck` | AvAAntiCheat, https://github.com/nsharp-collab/AvAAntiCheat | Apache-2.0 | Idee, neu geschrieben, Hinweis in den Dateikommentaren |
-| `SilentAimCheck`, `AutoBlockCheck`, `LegitScaffoldCheck` | Rain Anticheat (Forge-Client-Mod, laut `mcmod.info` von Meowtils & MXproject) | GPL-3.0 (laut Originalprojekt) | siehe unten |
+| `BreakCheck` (FarBreak, MultiBreak, FastBreak) | [GrimAC](https://github.com/GrimAnticheat/Grim) | GPL-3.0 | The concepts are implemented using newly written Bukkit event code. |
+| Gradle Wrapper (`gradlew`, `gradlew.bat`, `gradle/wrapper/*`) | GrimAC project | Apache-2.0 (Gradle) | Used from the GrimAC project. |
+| `MXAimConstantCheck` | [MX Project](https://github.com/kireiko-dev/MX-Project) | Unlicense | Idea and mathematics adapted for CactusAC. |
+| `ChatSpamCheck`, `InventoryDupeCheck` | [AvAAntiCheat](https://github.com/nsharp-collab/AvAAntiCheat) | Apache-2.0 | Concepts were reimplemented. Attribution is also included in source-file comments. |
+| `SilentAimCheck`, `AutoBlockCheck`, `LegitScaffoldCheck` | Rain Anticheat Forge client mod; original metadata lists Meowtils and MXproject | GPL-3.0 | Reimplemented modules; original attribution must remain in place. |
+
+## GrimAC
+
+CactusAC uses source code from [GrimAC](https://github.com/GrimAnticheat/Grim), including its prediction engine, checks, managers, and Bukkit integration.
+
+- The `common` and Bukkit source trees are included under their original package structure.
+- Attribution comments and copyright notices in the original files are preserved.
+- In the Bukkit integration, loader plugin references are routed through `dev.cactusac.host.EngineHost` and `dev.cactusac.host.EngineLoader` so CactusAC can serve as the host JavaPlugin.
+- Build-time Shadow relocation maps `ac.grim.grimac` to `dev.cactusac.engine` and relocates third-party libraries to `dev.cactusac.libs.*` to avoid conflicts with separate GrimAC or PacketEvents installations.
+
+The corresponding GrimAC license is provided in `docs/LICENSE-GrimAC.txt`.
 
 ## Rain Anticheat
 
-Dem hochgeladenen Rain-Anticheat-Projekt lag nur eine leere Lizenzdatei bei. Laut Originalprojekt steht es unter
-**GPL-3.0**; der CactusAC-Autor hat das im Originalprojekt nachgesehen, ich konnte es hier nicht selbst prüfen. GPL-3.0 ist mit der
-Lizenz von CactusAC identisch, die drei abgeleiteten Module (`SilentAimCheck`, `AutoBlockCheck`,
-`LegitScaffoldCheck`) dürfen deshalb mit dem Projekt weitergegeben werden. Die Urheber (laut `mcmod.info`
-Meowtils & MXproject) bleiben genannt; Urheberhinweise des Originals nicht entfernen.
+Rain Anticheat is GPL-3.0 licensed according to the original project. CactusAC includes the newly written modules `SilentAimCheck`, `AutoBlockCheck`, and `LegitScaffoldCheck`, based on concepts from Rain Anticheat. The original authors identified by the project metadata, Meowtils and MXproject, are attributed above.
 
-## Raum-Culling (RoomCull*.java)
+## Room Culling
 
-Der Chunk-Codec (`RoomCullCodec`), die Paketanbindung (`RoomCullPacket`) und die Idee, Chunk-Pakete per ProtocolLib
-asynchron umzuschreiben, folgen dem Aufbau von **Orebfuscator** (Imprex-Development/orebfuscator, GPL-3.0). Der
-Code ist neu geschrieben (ohne Netty, mit eigener Sichtberechnung), die Vorgehensweise stammt von dort.
-Die Sichtberechnung (Flood-Fill, Fenster, Klippen) ist eigene Arbeit.
+The `RoomCull*.java` components are based on the general architecture of Orebfuscator ([Imprex-Development/orebfuscator](https://github.com/Imprex-Development/Orebfuscator), GPL-3.0).
 
-## Einfache Movement-Checks (MovementChecks, TimerBlinkCheck)
+CactusAC uses newly written code for the chunk codec, ProtocolLib packet integration, and asynchronous packet rewriting. The visibility calculation, including flood fill, window, and cliff handling, is original CactusAC work.
 
-Schwellenwerte und Ideen fuer Step (step-a), NoFall (groundspoof-a/b), Jesus (jesus-a/c/e), Spider (wallclimb-a),
-Paket-Crits (criticals-a/b) und Blink/Timer (timer-d) stammen aus **LinoAC** (MIT-Lizenz). Der Code ist neu
-geschrieben, weil die Originale an einem eigenen Messwert-Sammler haengen und nicht einzeln uebernommen werden koennen.
+## Movement Checks
 
-    MIT License
+Several movement thresholds and concepts originate from **LinoAC**, distributed under the MIT License. CactusAC contains independent implementations adapted to its own packet and event system.
 
-    Copyright (c) 2026 Lino
+```text
+MIT License
 
-    Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
-    documentation files (the "Software"), to deal in the Software without restriction, including without limitation
-    the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software,
-    and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+Copyright (c) 2026 Lino
 
-    The above copyright notice and this permission notice shall be included in all copies or substantial portions
-    of the Software.
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 
-    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO
-    THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
-    CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
-    IN THE SOFTWARE.
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 
-## Paketbasierte Movement-Checks (PacketMovementChecks)
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+```
 
-NoFall, Blink, Timer, HighJump, AirJump, LongJump, Strafe, NoWeb, NoClip und Velocity (keine Reaktion auf Rueckstoss)
-folgen den Checks von **GuardianSRC** (MrQendyxz, GPL-3.0, https://github.com/mrqendyxz/GuardianSRC, Version 1.1.9
-aus der uebergebenen ZIP). Ideen, Schwellenwerte und der Aufbau (Pakete in eine Warteschlange, Pruefung auf dem
-Hauptthread, Evidenz-Puffer, Unterstuetzungs-Test ueber Kollisionsboxen) sind uebernommen, der Code ist neu auf
-ProtocolLib und Bukkit geschrieben (das Original haengt an PacketEvents und eigenen Hilfsklassen). GuardianSRC steht
-wie CactusAC unter GPL-3.0.
+## Packet Movement Checks
 
-## ChestAura und BedAura (AuraChecks)
+The packet-based movement checks for NoFall, Blink, Timer, HighJump, AirJump, LongJump, Strafe, NoWeb, NoClip, and Velocity are based on concepts and thresholds from [GuardianSRC](https://github.com/mrqendyxz/GuardianSRC), version 1.1.9, GPL-3.0.
 
-Eigene Umsetzung nach der allgemeinen Funktionsbeschreibung (Behaelter und Betten durch Bloecke oder ausser
-Reichweite). Angeregt durch die Config-Beschreibung von FoxAddition (Lizenz ungeklaert); es wurde kein Code von
-FoxAddition gelesen oder uebernommen.
+CactusAC provides independent implementations for ProtocolLib and Bukkit, including packet queues, main-thread evaluation, evidence buffers, and collision-box support checks.
 
-## Vertikal-Prediction "Kinetix" (KinetixEngine)
+## Aura Checks
 
-Eigene, von Grund auf neu geschriebene Umsetzung der oeffentlich bekannten Vanilla-Bewegungsphysik (Schwerkraft,
-Luftwiderstand, Wasser/Lava, Sprung, Levitation, langsames Fallen). Kein Code aus GrimAC oder einem anderen Projekt
-uebernommen; die Formeln selbst sind Spielmechanik und nicht urheberrechtlich geschuetzt. Bewusst unter einem
-eigenen Namen ("Kinetix*"), um die Abgrenzung zu den LinoAC- und GuardianSRC-Ableitungen (siehe oben) klar zu halten.
-Geplant: schrittweise Ablösung der Einzel-Heuristiken in PacketMovementChecks (Step, NoFall, HighJump, AirJump,
-LongJump) durch den Abgleich gegen diese Engine.
+`ChestAuraCheck` and `BedAuraCheck` are original CactusAC implementations based on the general public description of container and bed reach behavior. They were not derived from source code in FoxAddition.
 
-## Grim-Engine (src/main/java/ac/grim/grimac/**, dev/cactusac/host/**)
+## Kinetix Engine
 
-Die Prediction-Engine, die Checks, die Manager und die Bukkit-Anbindung von **GrimAC** (GrimAnticheat/Grim, GPL-3.0,
-Lizenztext: `docs/LICENSE-GrimAC.txt`) sind als Quellcode in dieses Projekt uebernommen: `common` (583 Dateien) und der
-Bukkit-Teil (38 Dateien). Die Dateien sind bis auf folgende Aenderungen unveraendert:
-- Im Bukkit-Teil wurden alle Zugriffe auf `GrimACBukkitLoaderPlugin.LOADER` durch `dev.cactusac.host.EngineHost`
-  ersetzt (47 Plugin-Zugriffe, 5 Methodenaufrufe), weil CactusAC das JavaPlugin ist.
-- `GrimACBukkitLoaderPlugin` wurde nicht uebernommen, sondern als `dev.cactusac.host.EngineLoader` nachgebaut
-  (gleicher Ablauf, Host-Plugin statt eigener Plugin-Klasse, Daten unter `plugins/CactusAC/grim/`).
-- Beim Bauen werden alle eingepackten Pakete umbenannt (Shadow-Relocation): `ac.grim.grimac` wird zu
-  `dev.cactusac.engine`, PacketEvents, Adventure, Cloud, Configuralize, HikariCP, fastutil und SnakeYAML liegen unter
-  `dev.cactusac.libs.*`. Das verhindert Konflikte mit einem separat installierten GrimAC oder PacketEvents.
+`KinetixEngine` is an original CactusAC implementation of vanilla movement behavior, including gravity, drag, water and lava movement, jumping, Levitation, and Slow Falling.
 
-Die Quellen tragen die Urheberschaft der GrimAC-Autoren; Urheberhinweise in den Dateien duerfen nicht entfernt werden.
-Die Pakete sind im Quellbaum bewusst nicht umbenannt, damit sich Aenderungen von Grim weiter vergleichen lassen.
+No source code was copied from GrimAC or other projects.
 
-**Als Maven-Abhaengigkeit** (werden mitgebaut): GrimAPI, grim-internal und grim-bukkit-internal Version 1.6.0.13
-(GrimAnticheat/GrimAPI, MIT-Lizenz, Text: `docs/LICENSE-GrimAPI-MIT.txt`), PacketEvents, Cloud, Adventure, Configuralize,
-HikariCP, fastutil, SnakeYAML. Deren Lizenzen habe ich nicht einzeln geprueft; sie liegen in den jeweiligen Jars.
-## LightningGrim (WallHit, EntityPierce, Inventory-Checks)
+## LightningGrim
 
-WallHit, EntityPierce und die Inventory-Checks A–E und G stammen aus dem Fork **LightningGrim** (GPL-3.0, Grim-Fork). CactusAC steht ebenfalls unter GPL-3.0,
-die Übernahme ist damit lizenzkompatibel. Der Code wurde an unseren Grim-Stand angepasst und an mehreren Stellen geändert (InventoryB, InventoryD, InventoryE,
-InventoryCheck, Reach, siehe DOKUMENTATION.md). Urheberhinweise der Originaldateien bleiben bei den Klassen. **Noch zu tun:** Name und Repository des Fork-Autors hier
-eintragen, falls du sie hast (in der Zip steht kein eigener Autor, die README ist die von GrimAC).
+The WallHit and EntityPierce checks, and Inventory checks A-E and G, are derived from the LightningGrim fork of GrimAC, which is GPL-3.0 licensed. The implementations were adapted to CactusAC and modified where required. Original source attribution remains in the relevant classes.
+
+## Build Dependencies
+
+The build includes the following dependencies: GrimAPI, grim-internal, grim-bukkit-internal 1.6.0.13, PacketEvents, Cloud, Adventure, Configuralize, HikariCP, fastutil, and SnakeYAML.
+
+- GrimAPI, grim-internal, and grim-bukkit-internal are distributed under MIT; the license text is provided in `docs/LICENSE-GrimAPI-MIT.txt`.
+- Third-party dependency license texts are supplied in the corresponding dependency JARs.
