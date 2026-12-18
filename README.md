@@ -35,4 +35,4 @@ GPL-3.0, see `LICENSE` and `NOTICE.md`.
 
 ## Note on the Use of AI
 
-Claude Code by Anthropic was used to assist with the Grim implementation, as well as several custom checks and nerfs.
+Claude Code by Anthropic was used to assist with the Grim implementation, as well as several custom checks and nerfs. Also, GitHub Copilot was used to create some makedowns for some files.
