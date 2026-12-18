@@ -24,7 +24,6 @@ Weil CactusAC nach dem Lesen von GrimAC-Code (GPL-3.0) entstandene Teile enthäl
 | `MXAimConstantCheck` | MX, https://github.com/kireiko-dev/MX-Project | Unlicense (gemeinfrei) | Idee/Mathematik, mit Anpassungen |
 | `ChatSpamCheck`, `InventoryDupeCheck` | AvAAntiCheat, https://github.com/nsharp-collab/AvAAntiCheat | Apache-2.0 | Idee, neu geschrieben, Hinweis in den Dateikommentaren |
 | `SilentAimCheck`, `AutoBlockCheck`, `LegitScaffoldCheck` | Rain Anticheat (Forge-Client-Mod, laut `mcmod.info` von Meowtils & MXproject) | GPL-3.0 (laut Originalprojekt) | siehe unten |
-| Paketablauf der Schild-Probe in `SignProbe` | Paragon Anticheat (laut CactusAC-Autor Apache-2.0; hier nicht selbst geprüft), über den eigenen "Blackouts Mini Mod Blocker" | Apache-2.0 | Ablauf übernommen und neu geschrieben, Rest des Blockers vom CactusAC-Autor selbst; Apache-2.0 ist mit GPL-3.0 vereinbar |
 
 ## Rain Anticheat
 
